@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [efeb529] - 2026-12-31 12:32:54 IST
+
+- **Progression**: `73ddb50` --> `7259eba` --> `efeb529`
+- **Old Commit Hash**: `73ddb50`
+- **New Commit Hash**: `efeb529`
+- **Timestamp (IST)**: `2026-12-31 12:32:54 IST`
+- **Commit Message**: `Create animal detail pages`
+
+### Progression Summary
+Updated `StoriesScreen` to let visitors switch between every animal in `LocalZooRepository`.
+Displayed each animal's licensed illustration placeholder, species, habitat, conservation status badge, fun fact, and short story.
+Added simulated audio controls (play/pause preview, progress slider, elapsed/total time, and transcript toggle) clearly labeled `Simulated Audio`.
+Added an all-ages Visitor Safety Guidance card with accessible contrast and semantics.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains only `Source-Code/lib/screens/stories_screen.dart`.
+
+---
+
 ## [73ddb50] - 2026-12-31 12:30:37 IST
 
 - **Progression**: `52c4d87` --> `70e34bc` --> `73ddb50`
