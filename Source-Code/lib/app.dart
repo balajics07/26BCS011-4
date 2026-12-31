@@ -8,8 +8,10 @@ import 'screens/map_screen.dart';
 import 'screens/pledges_screen.dart';
 import 'screens/stories_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/async_state_view.dart';
 
-/// Root Material 3 shell for ZooTrail with accessibility & reduced-motion support.
+/// Root Material 3 shell for ZooTrail with accessibility, consistent back
+/// navigation, and loading/empty/offline/error state views.
 class ZooTrailApp extends StatefulWidget {
   const ZooTrailApp({
     super.key,
@@ -25,6 +27,7 @@ class ZooTrailApp extends StatefulWidget {
 class _ZooTrailAppState extends State<ZooTrailApp> {
   int _selectedIndex = 0;
   ThemeMode _themeMode = ThemeMode.system;
+  ViewStateMode _viewState = ViewStateMode.ready;
 
   void _selectTab(int index) {
     setState(() => _selectedIndex = index);
@@ -53,12 +56,12 @@ class _ZooTrailAppState extends State<ZooTrailApp> {
       PledgesScreen(repository: widget.repository),
     ];
 
-    final titles = [
-      'Home',
-      'Park Map',
-      'Feeding Alerts',
-      'Daily Stories',
-      'Pledges',
+    const titles = [
+      'Explore',
+      'Map',
+      'Feeding Times',
+      'Stories',
+      'Conservation',
     ];
 
     return MaterialApp(
@@ -72,13 +75,63 @@ class _ZooTrailAppState extends State<ZooTrailApp> {
           final disableAnimations = MediaQuery.disableAnimationsOf(context);
           final isDark = Theme.of(context).brightness == Brightness.dark;
 
+          final content = _viewState == ViewStateMode.ready
+              ? (disableAnimations
+                  ? IndexedStack(index: _selectedIndex, children: pages)
+                  : AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      child: KeyedSubtree(
+                        key: ValueKey(_selectedIndex),
+                        child: pages[_selectedIndex],
+                      ),
+                    ))
+              : AsyncStateView(
+                  mode: _viewState,
+                  title: titles[_selectedIndex],
+                  onRetry: () => setState(() => _viewState = ViewStateMode.ready),
+                );
+
           return Scaffold(
             appBar: AppBar(
+              leading: _selectedIndex == 0
+                  ? null
+                  : IconButton(
+                      tooltip: 'Back to Explore',
+                      onPressed: () => _selectTab(0),
+                      icon: const Icon(Icons.arrow_back),
+                    ),
               title: Semantics(
                 header: true,
                 child: Text('ZooTrail · ${titles[_selectedIndex]}'),
               ),
               actions: [
+                PopupMenuButton<ViewStateMode>(
+                  tooltip: 'Preview UI state',
+                  icon: const Icon(Icons.tune),
+                  onSelected: (mode) => setState(() => _viewState = mode),
+                  itemBuilder: (context) => const [
+                    PopupMenuItem(
+                      value: ViewStateMode.ready,
+                      child: Text('Normal view'),
+                    ),
+                    PopupMenuItem(
+                      value: ViewStateMode.loading,
+                      child: Text('Preview loading state'),
+                    ),
+                    PopupMenuItem(
+                      value: ViewStateMode.empty,
+                      child: Text('Preview empty state'),
+                    ),
+                    PopupMenuItem(
+                      value: ViewStateMode.offline,
+                      child: Text('Preview offline state'),
+                    ),
+                    PopupMenuItem(
+                      value: ViewStateMode.error,
+                      child: Text('Preview error state'),
+                    ),
+                  ],
+                ),
                 IconButton(
                   tooltip: isDark
                       ? 'Switch to light theme'
@@ -90,24 +143,16 @@ class _ZooTrailAppState extends State<ZooTrailApp> {
                 ),
               ],
             ),
-            body: disableAnimations
-                ? IndexedStack(index: _selectedIndex, children: pages)
-                : AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
-                    child: KeyedSubtree(
-                      key: ValueKey(_selectedIndex),
-                      child: pages[_selectedIndex],
-                    ),
-                  ),
+            body: content,
             bottomNavigationBar: NavigationBar(
               selectedIndex: _selectedIndex,
               onDestinationSelected: _selectTab,
               destinations: const [
                 NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home),
-                  label: 'Home',
-                  tooltip: 'Park overview and highlights',
+                  icon: Icon(Icons.explore_outlined),
+                  selectedIcon: Icon(Icons.explore),
+                  label: 'Explore',
+                  tooltip: 'Explore park overview and highlights',
                 ),
                 NavigationDestination(
                   icon: Icon(Icons.map_outlined),
@@ -116,9 +161,9 @@ class _ZooTrailAppState extends State<ZooTrailApp> {
                   tooltip: 'Interactive park map',
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.notifications_outlined),
-                  selectedIcon: Icon(Icons.notifications),
-                  label: 'Alerts',
+                  icon: Icon(Icons.schedule_outlined),
+                  selectedIcon: Icon(Icons.schedule),
+                  label: 'Feeding Times',
                   tooltip: 'Keeper-posted feeding alerts',
                 ),
                 NavigationDestination(
@@ -130,7 +175,7 @@ class _ZooTrailAppState extends State<ZooTrailApp> {
                 NavigationDestination(
                   icon: Icon(Icons.volunteer_activism_outlined),
                   selectedIcon: Icon(Icons.volunteer_activism),
-                  label: 'Pledges',
+                  label: 'Conservation',
                   tooltip: 'Conservation pledges and projects',
                 ),
               ],
