@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d86a4ef] - 2026-12-31 12:22:23 IST
+
+- **Progression**: `4e8dc37` --> `e6a56ef` --> `d86a4ef`
+- **Old Commit Hash**: `4e8dc37`
+- **New Commit Hash**: `d86a4ef`
+- **Timestamp (IST)**: `2026-12-31 12:22:23 IST`
+- **Commit Message**: `Set up the project architecture`
+
+### Progression Summary
+Organized `Source-Code/lib/` into models, repositories, services, widgets, and screens for ZooTrail.
+Created 8 validated domain models (`Park`, `Exhibit`, `PublicPath`, `Animal`, `FeedingEvent`, `AnimalStory`, `ConservationProject`, `ConservationPledge`) with stable kebab-case IDs and JSON serialization.
+Added `ZooRepository`, `StorageService` (`shared_preferences`), `SimulatedBadge`, and unit tests in `test/models_validation_test.dart`.
+Kept zero paid dependencies and clearly marked simulated fields across all models.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains the 13 new architecture, model, service, widget, and test files.
+
+---
+
 ## [4e8dc37] - 2026-12-31 12:19:28 IST
 
 - **Progression**: `01a8968` --> `3ad2523` --> `4e8dc37`
