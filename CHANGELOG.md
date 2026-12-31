@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [77aab88] - 2026-12-31 12:40:10 IST
+
+- **Progression**: `eaf0f7d` --> `2a08b05` --> `77aab88`
+- **Old Commit Hash**: `eaf0f7d`
+- **New Commit Hash**: `77aab88`
+- **Timestamp (IST)**: `2026-12-31 12:40:10 IST`
+- **Commit Message**: `. Add visitor routing`
+
+### Progression Summary
+Added `RoutePlanner` (`route_planner.dart`) using Dijkstra's shortest-path algorithm exclusively over verified, open `PublicPath` edges.
+Supported optional `requireStepFree` filtering and `closedPathIds` closure avoidance while never routing through animal enclosures or staff-only areas.
+Flagged any route using simulated/unverified segments with `isVerified: false` and a clear warning label.
+Added unit tests in `route_planner_test.dart` covering shortest path, step-free filtering, unverified warnings, and closures.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains `route_planner.dart` and `route_planner_test.dart`.
+
+---
+
 ## [eaf0f7d] - 2026-12-31 12:37:39 IST
 
 - **Progression**: `4d225e1` --> `6ff5f87` --> `eaf0f7d`
