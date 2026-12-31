@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/feeding_event.dart';
 import '../repositories/zoo_repository.dart';
 import '../widgets/simulated_badge.dart';
+import 'keeper_console_screen.dart';
 
 /// Displays keeper-posted feeding events with exhibit, start time, status
 /// (scheduled, delayed, cancelled), source, and last-updated timestamp.
@@ -81,6 +82,21 @@ class _AlertsScreenState extends State<AlertsScreen> {
         const SizedBox(height: 6),
         const Text(
           'Only keeper-posted times are shown here. If a time is blank, it has not been posted yet.',
+        ),
+        const SizedBox(height: 8),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => KeeperConsoleScreen(repository: widget.repository),
+                ),
+              );
+            },
+            icon: const Icon(Icons.admin_panel_settings_outlined),
+            label: const Text('Open Keeper Console (Demo)'),
+          ),
         ),
         const SizedBox(height: 12),
         SingleChildScrollView(
