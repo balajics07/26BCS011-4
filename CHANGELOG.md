@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [73ddb50] - 2026-12-31 12:30:37 IST
+
+- **Progression**: `52c4d87` --> `70e34bc` --> `73ddb50`
+- **Old Commit Hash**: `52c4d87`
+- **New Commit Hash**: `73ddb50`
+- **Timestamp (IST)**: `2026-12-31 12:30:37 IST`
+- **Commit Message**: `Build the interactive map`
+
+### Progression Summary
+Enhanced `MapScreen` with a zoomable `InteractiveViewer` park map (0.8x to 3.0x) rendering public paths from `PublicPath` records.
+Added interactive markers and detail bottom sheets for exhibits, Main Entrance, North Toilets, Shaded Rest Area, and Accessible Lift.
+Added a legend, search bar, zone filter chips, and a `Map / List` toggle as an accessible searchable list alternative.
+Clearly labeled all sample locations and map data using `SimulatedBadge`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains only `Source-Code/lib/screens/map_screen.dart`.
+
+---
+
 ## [52c4d87] - 2026-12-31 12:27:45 IST
 
 - **Progression**: `e8a7c76` --> `d205f24` --> `52c4d87`
