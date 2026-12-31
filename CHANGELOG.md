@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [eaf0f7d] - 2026-12-31 12:37:39 IST
+
+- **Progression**: `4d225e1` --> `6ff5f87` --> `eaf0f7d`
+- **Old Commit Hash**: `4d225e1`
+- **New Commit Hash**: `eaf0f7d`
+- **Timestamp (IST)**: `2026-12-31 12:37:39 IST`
+- **Commit Message**: `Set up the local database`
+
+### Progression Summary
+Added `DatabaseSchema` (`database_schema.dart`) with versioned SQLite DDL and v1 migrations for `park_maps`, `exhibits`, `public_paths`, `animal_profiles`, `feeding_events`, `stories`, and `pledges`.
+Included foreign keys and `CHECK` constraints matching the validated Dart models.
+Added `FictionalParkDataset` (`fictional_park_dataset.dart`) for offline testing (*Whispering Pines Sanctuary (Fictional)*) with every record marked `isSimulated: true`.
+No paid dependencies or unapproved package additions were made.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains `database_schema.dart` and `fictional_park_dataset.dart`.
+
+---
+
 ## [4d225e1] - 2026-12-31 12:34:18 IST
 
 - **Progression**: `efeb529` --> `f094f03` --> `4d225e1`
