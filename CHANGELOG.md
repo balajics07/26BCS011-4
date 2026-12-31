@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2ea7f30] - 2026-12-31 12:44:54 IST
+
+- **Progression**: `01addc8` --> `6229c56` --> `2ea7f30`
+- **Old Commit Hash**: `01addc8`
+- **New Commit Hash**: `2ea7f30`
+- **Timestamp (IST)**: `2026-12-31 12:44:54 IST`
+- **Commit Message**: `Add keeper publishing`
+
+### Progression Summary
+Added `KeeperConsoleScreen` (`keeper_console_screen.dart`) allowing authorised demo keepers to add, edit, and cancel feeding events locally.
+Included a `Visitor (Read-only)` vs `Demo Keeper` role switch clearly labeled `Demo Only` with a notice that real publishing requires server-side role checks.
+Linked the console from `AlertsScreen` via `"Open Keeper Console (Demo)"`.
+Kept all changes local/offline with zero paid dependencies.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains `keeper_console_screen.dart` and the updated `alerts_screen.dart`.
+
+---
+
 ## [01addc8] - 2026-12-31 12:42:24 IST
 
 - **Progression**: `77aab88` --> `82e0b64` --> `01addc8`
