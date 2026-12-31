@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a7aa444] - 2026-12-31 12:47:25 IST
+
+- **Progression**: `2ea7f30` --> `4802830` --> `a7aa444`
+- **Old Commit Hash**: `2ea7f30`
+- **New Commit Hash**: `a7aa444`
+- **Timestamp (IST)**: `2026-12-31 12:47:25 IST`
+- **Commit Message**: `Add feeding reminders`
+
+### Progression Summary
+Added `ReminderService` (`reminder_service.dart`) to manage visitor opt-in local reminders for feeding sessions.
+Blocked opt-in on cancelled events and implemented `syncWithSchedule` to automatically update delayed/changed reminders or cancel reminders when events are cancelled.
+Explicitly distinguished `live update` vs `cached schedule` states using `isFromLiveUpdate` and human-readable sync notices.
+Added unit tests in `reminder_service_test.dart`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains `reminder_service.dart` and `reminder_service_test.dart`.
+
+---
+
 ## [2ea7f30] - 2026-12-31 12:44:54 IST
 
 - **Progression**: `01addc8` --> `6229c56` --> `2ea7f30`
