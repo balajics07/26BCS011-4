@@ -1,6 +1,6 @@
 import 'model_validation.dart';
 
-enum FeedingStatus { upcoming, liveSoon, completed }
+enum FeedingStatus { scheduled, delayed, cancelled, upcoming, liveSoon, completed }
 
 /// Represents a keeper-posted feeding or enrichment event.
 class FeedingEvent {
@@ -13,25 +13,32 @@ class FeedingEvent {
     required this.zone,
     required this.status,
     required this.notes,
+    this.source = 'Simulated keeper feed (demo data)',
+    this.lastUpdatedLabel = 'Offline snapshot — not live',
     this.isSimulated = true,
   }) {
     ModelValidation.requireStableId(id, fieldName: 'id');
     ModelValidation.requireStableId(exhibitId, fieldName: 'exhibitId');
     ModelValidation.requireNonEmpty(title, 'title');
     ModelValidation.requireNonEmpty(keeperName, 'keeperName');
-    ModelValidation.requireNonEmpty(timeLabel, 'timeLabel');
     ModelValidation.requireNonEmpty(zone, 'zone');
     ModelValidation.requireNonEmpty(notes, 'notes');
+    ModelValidation.requireNonEmpty(source, 'source');
+    ModelValidation.requireNonEmpty(lastUpdatedLabel, 'lastUpdatedLabel');
   }
 
   final String id;
   final String exhibitId;
   final String title;
   final String keeperName;
+
+  /// May be empty if the keeper has not posted a start time yet.
   final String timeLabel;
   final String zone;
   final FeedingStatus status;
   final String notes;
+  final String source;
+  final String lastUpdatedLabel;
   final bool isSimulated;
 
   Map<String, dynamic> toJson() => {
@@ -43,6 +50,8 @@ class FeedingEvent {
         'zone': zone,
         'status': status.name,
         'notes': notes,
+        'source': source,
+        'lastUpdatedLabel': lastUpdatedLabel,
         'isSimulated': isSimulated,
       };
 
@@ -51,10 +60,13 @@ class FeedingEvent {
         exhibitId: json['exhibitId'] as String,
         title: json['title'] as String,
         keeperName: json['keeperName'] as String,
-        timeLabel: json['timeLabel'] as String,
+        timeLabel: json['timeLabel'] as String? ?? '',
         zone: json['zone'] as String,
         status: FeedingStatus.values.byName(json['status'] as String),
         notes: json['notes'] as String,
+        source: json['source'] as String? ?? 'Simulated keeper feed (demo data)',
+        lastUpdatedLabel:
+            json['lastUpdatedLabel'] as String? ?? 'Offline snapshot — not live',
         isSimulated: json['isSimulated'] as bool? ?? true,
       );
 }
