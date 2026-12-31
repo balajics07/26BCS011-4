@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [01addc8] - 2026-12-31 12:42:24 IST
+
+- **Progression**: `77aab88` --> `82e0b64` --> `01addc8`
+- **Old Commit Hash**: `77aab88`
+- **New Commit Hash**: `01addc8`
+- **Timestamp (IST)**: `2026-12-31 12:42:24 IST`
+- **Commit Message**: `Add feeding schedules`
+
+### Progression Summary
+Extended `FeedingEvent` (`feeding_event.dart`) with `scheduled`, `delayed`, and `cancelled` statuses plus `source` and `lastUpdatedLabel` fields.
+Updated `AlertsScreen` to display each event's exhibit name, start time (showing `"Not posted by keeper yet"` when blank), status chip, source, and last-updated timestamp.
+Added status filter chips (`All`, `Scheduled`, `Delayed`, `Cancelled`) and hid reminder toggles on cancelled events.
+Clearly labeled the simulated offline feed with `SimulatedBadge`.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains `feeding_event.dart` and `alerts_screen.dart`.
+
+---
+
 ## [77aab88] - 2026-12-31 12:40:10 IST
 
 - **Progression**: `eaf0f7d` --> `2a08b05` --> `77aab88`
