@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [52c4d87] - 2026-12-31 12:27:45 IST
+
+- **Progression**: `e8a7c76` --> `d205f24` --> `52c4d87`
+- **Old Commit Hash**: `e8a7c76`
+- **New Commit Hash**: `52c4d87`
+- **Timestamp (IST)**: `2026-12-31 12:27:45 IST`
+- **Commit Message**: `Build the visitor dashboard`
+
+### Progression Summary
+Added `HomeScreen` showing the selected park, opening hours, last-updated offline snapshot label, and `Demo Data` badge.
+Included an Animal of the Day highlight card, upcoming feeding sessions preview, conservation highlights, and a quick Park Map shortcut.
+Updated `ZooTrailApp` (`app.dart`) to add `Home` as the first tab across a 5-tab Material 3 `NavigationBar`.
+Wired all shortcut buttons and cards cleanly to switch tabs without adding paid dependencies.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains `home_screen.dart` and the updated `app.dart`.
+
+---
+
 ## [e8a7c76] - 2026-12-31 12:25:32 IST
 
 - **Progression**: `d86a4ef` --> `867b5b3` --> `e8a7c76`
