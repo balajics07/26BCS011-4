@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4d225e1] - 2026-12-31 12:34:18 IST
+
+- **Progression**: `efeb529` --> `f094f03` --> `4d225e1`
+- **Old Commit Hash**: `efeb529`
+- **New Commit Hash**: `4d225e1`
+- **Timestamp (IST)**: `2026-12-31 12:34:18 IST`
+- **Commit Message**: `Add navigation and screen states`
+
+### Progression Summary
+Updated `ZooTrailApp` navigation labels to `Explore`, `Map`, `Feeding Times`, `Stories`, and `Conservation`.
+Added consistent back navigation returning to `Explore` from any secondary tab.
+Created `AsyncStateView` (`async_state_view.dart`) supporting accessible loading, empty, offline, and error states with retry actions.
+Added a lightweight UI state preview menu in the `AppBar` to inspect every state offline.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains `async_state_view.dart` and the updated `app.dart`.
+
+---
+
 ## [efeb529] - 2026-12-31 12:32:54 IST
 
 - **Progression**: `73ddb50` --> `7259eba` --> `efeb529`
