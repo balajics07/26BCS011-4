@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e8a7c76] - 2026-12-31 12:25:32 IST
+
+- **Progression**: `d86a4ef` --> `867b5b3` --> `e8a7c76`
+- **Old Commit Hash**: `d86a4ef`
+- **New Commit Hash**: `e8a7c76`
+- **Timestamp (IST)**: `2026-12-31 12:25:32 IST`
+- **Commit Message**: `Create the design system`
+
+### Progression Summary
+Created the wildlife-inspired Material 3 light/dark `AppTheme` with 48x48 minimum touch targets, readable text scale, and high-contrast colors.
+Added `LocalZooRepository` (`sample_data.dart`) with clearly labeled simulated park, exhibit, path, animal, feeding, story, project, and pledge data.
+Built the `ZooTrailApp` shell with 4-tab `NavigationBar`, theme toggle, screen-reader `Semantics` labels, and reduced-motion support.
+Implemented starter screens for `MapScreen`, `AlertsScreen`, `StoriesScreen`, and `PledgesScreen` with `SimulatedBadge` labels.
+
+### Keylogger Report
+Checked `setup/keylogger/Windows/logs/` for the latest log file (`2026-12-31__11-02-00.log`).
+No keylogger log contents were read during this checkpoint.
+The commit contains the 8 theme, data, app shell, and screen files.
+
+---
+
 ## [d86a4ef] - 2026-12-31 12:22:23 IST
 
 - **Progression**: `4e8dc37` --> `e6a56ef` --> `d86a4ef`
